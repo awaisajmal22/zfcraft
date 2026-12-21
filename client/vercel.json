@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://zfcraft-backend.vercel.app/api/:path*"
+      "destination": "https://zf-craft.vercel.app/api/:path*"
     },
     {
       "source": "/(.*)",
