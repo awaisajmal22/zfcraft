@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "npm install && npm run install:all",
-  "buildCommand": "npm run build",
+  "buildCommand": "pwd && ls -la && cat package.json && npm run",
   "outputDirectory": "client/dist",
   "rewrites": [
     {
