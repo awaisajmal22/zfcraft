@@ -1,0 +1,6 @@
+import {Router} from 'express';import bcrypt from 'bcryptjs';import jwt from 'jsonwebtoken';import {z} from 'zod';import {User} from '../models/index.js';import {requireAuth} from '../middleware/auth.js';
+const r=Router();const schema=z.object({email:z.string().email(),password:z.string().min(8)});
+function token(user){return jwt.sign({id:user.id},process.env.JWT_SECRET,{expiresIn:'7d'})}
+r.post('/register',async(req,res,next)=>{try{const d=schema.extend({name:z.string().min(2)}).parse(req.body);if(await User.exists({email:d.email.toLowerCase()}))return res.status(409).json({error:'Email already registered'});const u=await User.create({name:d.name,email:d.email,passwordHash:await bcrypt.hash(d.password,12)});res.status(201).json({token:token(u),user:{id:u.id,name:u.name,email:u.email,role:u.role}})}catch(e){next(e)}});
+r.post('/login',async(req,res,next)=>{try{const d=schema.parse(req.body);const u=await User.findOne({email:d.email.toLowerCase()});if(!u||!await bcrypt.compare(d.password,u.passwordHash))return res.status(401).json({error:'Invalid credentials'});res.json({token:token(u),user:{id:u.id,name:u.name,email:u.email,role:u.role}})}catch(e){next(e)}});
+r.get('/me',requireAuth,(req,res)=>res.json(req.user));export default r;

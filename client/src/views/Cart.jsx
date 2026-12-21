@@ -1,0 +1,7 @@
+import React from 'react';
+import {Link} from 'react-router-dom';
+import {Plus,Minus,Trash,ShoppingBag,ArrowRight} from 'lucide-react';
+import {useStore} from '../context/StoreContext';
+import {money} from '../utils/format';
+import {getImageUrl} from '../utils/imageUrl';
+export default function Cart(){const{cart,update}=useStore();const subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0);return <main className="section page"><span className="eyebrow">YOUR SELECTION</span><h1>Shopping bag</h1>{cart.length?<div className="cartlayout"><div>{cart.map(i=><div className="cartitem" key={i._id}><img src={getImageUrl(i.images?.[0])} alt=""/><div><h3>{i.name}</h3><p>{money(i.price)}</p><div className="quantity"><button onClick={()=>update(i._id,i.qty-1)}><Minus size={15}/></button>{i.qty}<button onClick={()=>update(i._id,i.qty+1)}><Plus size={15}/></button></div></div><button className="iconbtn" onClick={()=>update(i._id,0)}><Trash2 size={19}/></button></div>)}</div><aside className="summary"><h2>Order summary</h2><p>Subtotal <strong>{money(subtotal)}</strong></p><p>Shipping <strong>{subtotal>=5000?'Free':money(250)}</strong></p><hr/><p>Total <strong>{money(subtotal+(subtotal>=5000?0:250))}</strong></p><Link className="btn full" to="/checkout">Proceed to checkout <ArrowRight size={17}/></Link></aside></div>:<div className="empty"><ShoppingBag size={42}/><h2>Your bag is waiting</h2><p>Discover something handmade to love.</p><Link className="btn" to="/shop">Start shopping</Link></div>}</main>}
